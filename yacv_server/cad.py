@@ -14,7 +14,7 @@ from build123d import Compound, Color
 try:
     # OCP >= 8.0 (OCCT 8.0): TopTools_* typedefs were replaced by
     # NCollection instantiations exposed under OCP.collections.
-    # See https://github.com/gumyr/build123d (dev branch) for the same migration.
+    # See https://github.com/build123d/build123d for the same migration.
     from OCP.collections import IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher as _IndexedMapOfShape
 except ImportError:  # OCP < 8.0 (e.g. 7.x)
     from OCP.TopTools import TopTools_IndexedMapOfShape as _IndexedMapOfShape

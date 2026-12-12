@@ -160,7 +160,7 @@ micropip.add_mock_package(
 show_object = show
 
 # build123d's dev examples now use the standalone `ocp_viewer` package instead
-# of `ocp_vscode` (see gumyr/build123d commit "Make OCP Viewer the viewer the
+# of `ocp_vscode` (see build123d/build123d commit "Make OCP Viewer the viewer the
 # docs and examples use"). The playground already has its own viewer, so mock
 # that package too and route its helpers to yacv_server.
 micropip.add_mock_package(

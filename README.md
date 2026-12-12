@@ -1,7 +1,7 @@
 # Yet Another CAD Viewer
 
 A CAD viewer capable of displaying [OCP](https://github.com/CadQuery/OCP)
-models ([CadQuery](https://github.com/CadQuery/cadquery)/[Build123d](https://github.com/gumyr/build123d)/...)
+models ([CadQuery](https://github.com/CadQuery/cadquery)/[Build123d](https://github.com/build123d/build123d)/...)
 in a web browser.
 
 ## Features
@@ -16,7 +16,7 @@ in a web browser.
 - Hot reloading while editing the CAD model (using the `yacv-server` package).
 - Fully-featured static deployment: just upload the viewer and models to your server.
 - Build123d playground! Code and build your model fully inside the
-  browser: [demo](https://yeicor-3d.github.io/yet-another-cad-viewer/#pg_code=https://raw.githubusercontent.com/gumyr/build123d/refs/heads/dev/examples/toy_truck.py&pg_version=dev).
+  browser: [demo](https://yeicor-3d.github.io/yet-another-cad-viewer/#pg_code=https://raw.githubusercontent.com/build123d/build123d/main/examples/toy_truck.py&pg_version=dev).
 
 ## Usage
 
