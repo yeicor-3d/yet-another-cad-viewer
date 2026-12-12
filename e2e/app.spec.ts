@@ -1110,7 +1110,7 @@ test.describe("Playground URL demo", () => {
 
     // Use the hash-based URL format from the README:
     const toyTruckUrl =
-      "/#pg_code=" + encodeURIComponent("https://raw.githubusercontent.com/gumyr/build123d/refs/heads/dev/examples/toy_truck.py") + "&pg_version=dev";
+      "/#pg_code=" + encodeURIComponent("https://raw.githubusercontent.com/build123d/build123d/main/examples/toy_truck.py") + "&pg_version=dev";
 
     await page.goto(toyTruckUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
     await waitForApp(page);

@@ -14,11 +14,12 @@ from build123d import Compound, Color
 try:
     # OCP >= 8.0 (OCCT 8.0): TopTools_* typedefs were replaced by
     # NCollection instantiations exposed under OCP.collections.
-    # See https://github.com/gumyr/build123d (dev branch) for the same migration.
+    # See https://github.com/build123d/build123d for the same migration.
     from OCP.collections import IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher as _IndexedMapOfShape
 except ImportError:  # OCP < 8.0 (e.g. 7.x)
     from OCP.TopTools import TopTools_IndexedMapOfShape as _IndexedMapOfShape
 
+from yacv_server._compat import dump_json
 from yacv_server.gltf import GLTFMgr
 
 CADCoreLike = Union[TopoDS_Shape, TopLoc_Location]  # Faces, Edges, Vertices and Locations for now
@@ -261,17 +262,13 @@ def _hashcode(obj: Union[bytes, CADCoreLike], **extras) -> str:
     if isinstance(obj, bytes):
         hasher.update(obj)
     elif isinstance(obj, TopLoc_Location):
-        sub_data = io.BytesIO()
-        obj.DumpJson(sub_data)
-        hasher.update(sub_data.getvalue())
+        hasher.update(dump_json(obj))
     elif isinstance(obj, TopoDS_Shape):
         map_of_shapes = _IndexedMapOfShape()
         TopExp.MapShapes_s(obj, map_of_shapes)
         for i in range(1, map_of_shapes.Extent() + 1):
             sub_shape = map_of_shapes.FindKey(i)
-            sub_data = io.BytesIO()
-            TopoDS_Shape.DumpJson(sub_shape, sub_data)
-            val = sub_data.getvalue()
+            val = dump_json(sub_shape)
             val = re.sub(b'"this": "[^"]*"', b'', val)  # Remove memory address
             hasher.update(val)
     else:

@@ -1,5 +1,6 @@
 import os
 
+import yacv_server._compat  # noqa: F401  (aliases nanocct to OCP for build123d dev)
 from yacv_server.cad import image_to_gltf
 from yacv_server.yacv import YACV
 
