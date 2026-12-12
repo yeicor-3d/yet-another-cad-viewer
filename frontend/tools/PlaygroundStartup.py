@@ -67,17 +67,79 @@ async def mocked_hook():
             constraints=constraints.split("\n") if constraints else None,
         )
 
-    # Preinstall the font-fetcher package and install its hook to automatically download any requested font.
-    await micropip.install(
-        "font-fetcher",
-        pre=True,
-        reinstall=True,
-        constraints=constraints.split("\n") if constraints else None,
-    )
+    import importlib.util
 
-    from font_fetcher.ocp import install_ocp_font_hook
+    if (
+        importlib.util.find_spec("nanocct") is not None
+        and importlib.util.find_spec("OCP") is None
+    ):
+        # build123d dev uses nanocct, whose OCCT 8 FindFont returns a
+        # (font, aspect) tuple that font-fetcher's OCP hook predates. Register
+        # the DejaVu faces shipped with matplotlib and the usual aliases
+        # instead, the same way OCP.wasm's test bootstrap does.
+        await micropip.install(
+            "matplotlib",
+            pre=True,
+            reinstall=True,
+            constraints=constraints.split("\n") if constraints else None,
+        )
 
-    install_ocp_font_hook()
+        from pathlib import Path
+
+        # import_module rather than an import statement: Pyodide preloads the
+        # packages it finds in this script, and matplotlib is only needed for
+        # build123d dev.
+        matplotlib = importlib.import_module("matplotlib")
+        from nanocct.Font import (
+            Font_FA_Bold,
+            Font_FA_BoldItalic,
+            Font_FA_Italic,
+            Font_FA_Regular,
+            Font_FontMgr,
+            Font_SystemFont,
+        )
+        from nanocct.TCollection import TCollection_AsciiString
+
+        font_dir = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+        dejavu = Font_SystemFont(TCollection_AsciiString("DejaVu Sans"))
+
+        for aspect, filename in (
+            (Font_FA_Regular, "DejaVuSans.ttf"),
+            (Font_FA_Bold, "DejaVuSans-Bold.ttf"),
+            (Font_FA_Italic, "DejaVuSans-Oblique.ttf"),
+            (Font_FA_BoldItalic, "DejaVuSans-BoldOblique.ttf"),
+        ):
+            dejavu.SetFontPath(
+                aspect,
+                TCollection_AsciiString(str(font_dir / filename)),
+            )
+
+        manager = Font_FontMgr.GetInstance_s()
+        manager.RegisterFont(dejavu, True)
+
+        for alias in (
+            "Arial",
+            "build123d",
+            "Source Sans 3",
+            "Source Sans 3 Black",
+            "FreeSerif",
+        ):
+            manager.AddFontAlias(
+                TCollection_AsciiString(alias),
+                TCollection_AsciiString("DejaVu Sans"),
+            )
+    else:
+        # Preinstall the font-fetcher package and install its hook to automatically download any requested font.
+        await micropip.install(
+            "font-fetcher",
+            pre=True,
+            reinstall=True,
+            constraints=constraints.split("\n") if constraints else None,
+        )
+
+        from font_fetcher.ocp import install_ocp_font_hook
+
+        install_ocp_font_hook()
 
 
 await bootstrap(
