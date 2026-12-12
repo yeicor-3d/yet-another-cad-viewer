@@ -2828,9 +2828,9 @@ vue@^3.5.13:
     "@vue/shared" "3.5.47"
 
 vuetify@^4.0.0:
-  version "4.3.6"
-  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.3.6.tgz#32af4ffa17538ffd78d80fd348fdbd87c23854bf"
-  integrity sha512-iZiRV0dFwoN2BI5nfWMVULkMoGQkY20YOqDA0GbsP1c1nflqhgmHKbvicu3dOXx+iVp3+u29Mkc6GHm/eLCZVA==
+  version "4.4.0"
+  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.0.tgz#aa33c6c7a84a4ca700978ed1f199083c2c994595"
+  integrity sha512-t8xNtOfuvw0qONEiFwSx5PeS1xPkcJNo4DPfu0X7s9DTt/XIkN3Qtd1d1KFHTmziCmgcv2Dih12/guxf3neVzw==
   dependencies:
     "@vuetify/v0" "^1.2.3"
 
