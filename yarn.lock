@@ -1812,9 +1812,9 @@ isexe@^4.0.0:
   integrity sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==
 
 js-base64@^3.7.7:
-  version "3.9.10"
-  resolved "https://registry.yarnpkg.com/js-base64/-/js-base64-3.9.10.tgz#bd7b2f3da2e213b7f81d77be77c3b97e6f09906e"
-  integrity sha512-XDQbwx7/EfGJwLTer+lFIA0OD38pZ/VtRcII4KgeflAP4IwQyB7raVMF6I0f3ai+w28D9do97ggR6ARG0627Mw==
+  version "3.9.11"
+  resolved "https://registry.yarnpkg.com/js-base64/-/js-base64-3.9.11.tgz#09898ecb49596c6646a8cb7d6861dc887c58f1ce"
+  integrity sha512-5reCJYPiIOJl+K3uUO/++s/Rylw+aoMSHur11GZ2vN85gJ0/gYyNxUU6Zi6oKABmrmvJTwpme3Z8pCGLcOVu9A==
 
 js-tokens@^4.0.0:
   version "4.0.0"
