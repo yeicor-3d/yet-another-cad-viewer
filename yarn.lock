@@ -1238,9 +1238,9 @@
   integrity sha512-buvjm+9NzLCJL29KY1j1991YYJ5e6275OiK+G4jtmfIb+z4POywbdm0wXusT9adVWqe0xqg70TbI7+mRx4uU9w==
 
 "@vuetify/v0@^1.2.3":
-  version "1.4.0"
-  resolved "https://registry.yarnpkg.com/@vuetify/v0/-/v0-1.4.0.tgz#5189451fe556c460c6cd0f67153ea469326e0040"
-  integrity sha512-Kwk1RAYkCY7r+30iFi+UtSRLkI75qF1uhmPPA33fcHHbafkXUWb+FV3RkASSAVb8ZusLkk2vY3ZqWPy0iaYADg==
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/@vuetify/v0/-/v0-1.5.0.tgz#7aee2fc9316f4c7c995ac8745fb9783890ea7682"
+  integrity sha512-GVlMN06S42THo1Uf++0RTo7kpQ1CL2eUzBg2KlxItrVcU9wiRTgEFNVm6gxYYmBJd47ZoVsPsjTy98hLVkWDAw==
 
 abbrev@^5.0.0:
   version "5.0.0"
@@ -2857,9 +2857,9 @@ vue@^3.5.13:
     "@vue/shared" "3.5.47"
 
 vuetify@^4.0.0:
-  version "4.4.0"
-  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.0.tgz#aa33c6c7a84a4ca700978ed1f199083c2c994595"
-  integrity sha512-t8xNtOfuvw0qONEiFwSx5PeS1xPkcJNo4DPfu0X7s9DTt/XIkN3Qtd1d1KFHTmziCmgcv2Dih12/guxf3neVzw==
+  version "4.4.1"
+  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.1.tgz#96a65055ddc384bc72fae3bee6f9a4572c6e3d15"
+  integrity sha512-V0Gx0oS1hs8vCGYZUzAVyc/nvWHBpAQ+J5EOENqjCjlYGlSOIkLj9evfvgusLDzxcQi13imjwIYOOZSqFvaRNA==
   dependencies:
     "@vuetify/v0" "^1.2.3"
 
