@@ -54,6 +54,10 @@ jobs:
           ref: "${{ inputs.ref }}"
       - uses: "astral-sh/setup-uv@v10.4.2"
       - run: "export YACV_SKIP_FRONTEND_BUILD=true && uv sync --frozen"
+      - name: "Run backend unit tests"
+        run: "uv run --frozen python -m unittest discover -s tests"
+        env:
+          YACV_DISABLE_SERVER: "true"
       - run: "export YACV_SKIP_FRONTEND_BUILD=true && uv build"
       - uses: "actions/upload-artifact@v7"
         with:
