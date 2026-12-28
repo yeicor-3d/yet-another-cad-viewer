@@ -27,6 +27,19 @@ if not os.path.exists(FRONTEND_BASE_PATH) or not any(
 UPDATES_API_PATH = "/api/updates"
 OBJECTS_API_PATH = "/api/object"  # /{name}
 
+# Origins allowed to access the local API from a browser.
+# Override with a comma-separated list in YACV_ALLOWED_ORIGINS.
+ALLOWED_ORIGINS = frozenset(
+    origin.strip()
+    for origin in os.getenv(
+        "YACV_ALLOWED_ORIGINS",
+        "https://yeicor-3d.github.io,"
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:4173,http://127.0.0.1:4173",
+    ).split(",")
+    if origin.strip()
+)
+
 
 class HTTPHandler(SimpleHTTPRequestHandler):
     yacv: "yacv.YACV"
@@ -39,9 +52,12 @@ class HTTPHandler(SimpleHTTPRequestHandler):
         logger.debug(fmt, *args)
 
     def end_headers(self):
-        # Add CORS headers to the response
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        # Add CORS headers only for allowed origins
+        self.send_header("Vary", "Origin")
+        origin = self.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         super().end_headers()
 
     def translate_path(self, path: str) -> str:
@@ -151,7 +167,7 @@ class HTTPHandler(SimpleHTTPRequestHandler):
         # Export the object (or fail if not found)
         _export = self.yacv.export(obj_name)
         if _export is None:
-            self.send_error(HTTPStatus.NOT_FOUND, f"Object {obj_name} not found")
+            self.send_error(HTTPStatus.NOT_FOUND, "Object not found")
             return io.BytesIO()
 
         exported_glb, _hash = _export
@@ -160,8 +176,9 @@ class HTTPHandler(SimpleHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "model/gltf-binary")
         self.send_header("Content-Length", str(len(exported_glb)))
+        safe_filename = urllib.parse.quote(f"{obj_name}.glb", safe="")
         self.send_header(
-            "Content-Disposition", f'attachment; filename="{obj_name}.glb"'
+            "Content-Disposition", f"attachment; filename*=UTF-8''{safe_filename}"
         )
         self.send_header("E-Tag", f'"{_hash}"')
         self.end_headers()
