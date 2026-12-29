@@ -54,7 +54,8 @@ class HTTPHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         # Add CORS headers only for allowed origins
         self.send_header("Vary", "Origin")
-        origin = self.headers.get("Origin")
+        headers = getattr(self, "headers", None)
+        origin = headers.get("Origin") if headers is not None else None
         if origin in ALLOWED_ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
