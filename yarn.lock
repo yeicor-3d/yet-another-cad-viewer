@@ -1270,10 +1270,10 @@
   resolved "https://registry.yarnpkg.com/@vue/tsconfig/-/tsconfig-0.9.1.tgz#6aa901e9f89242b26e1e564c98747278df6882e5"
   integrity sha512-buvjm+9NzLCJL29KY1j1991YYJ5e6275OiK+G4jtmfIb+z4POywbdm0wXusT9adVWqe0xqg70TbI7+mRx4uU9w==
 
-"@vuetify/v0@^1.2.3":
-  version "1.5.0"
-  resolved "https://registry.yarnpkg.com/@vuetify/v0/-/v0-1.5.0.tgz#7aee2fc9316f4c7c995ac8745fb9783890ea7682"
-  integrity sha512-GVlMN06S42THo1Uf++0RTo7kpQ1CL2eUzBg2KlxItrVcU9wiRTgEFNVm6gxYYmBJd47ZoVsPsjTy98hLVkWDAw==
+"@vuetify/v0@^1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@vuetify/v0/-/v0-1.5.1.tgz#758f10866705065c8a8072534d9c99e920886f3a"
+  integrity sha512-PBo0knBV2laczo03IbHqmwUXVOxkpgIkCv5F8w4GLLoiGi82yq5Mp21Ih7R0oTO+ivASDg6Vp8nDUR79nR57oA==
 
 abbrev@^5.0.0:
   version "5.0.0"
@@ -2876,11 +2876,11 @@ vue@^3.5.13:
     "@vue/shared" "3.5.49"
 
 vuetify@^4.0.0:
-  version "4.4.2"
-  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.2.tgz#263136808d02ad3a9c71fa58065eacf1f567c7ee"
-  integrity sha512-ig9LyTQHs+vFc9uRgd3bYh5ZF0AWU2qb1Po7eqGDtb2CxdFMcMM9wRM+84f5fFUeShOYgCrmjtTdXuaDaIWByA==
+  version "4.4.3"
+  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.3.tgz#51e8a4648891b190f9d8b474aa0b7a0bb705406f"
+  integrity sha512-Ipn6P0JuhlNvZzvdP3lAX2okQvXQieO1RNEI2qVaNNgEHIXFOKgHCC4EOqfBuMc3zAF1NMrXaFNs84HxtVC+Eg==
   dependencies:
-    "@vuetify/v0" "^1.2.3"
+    "@vuetify/v0" "^1.5.1"
 
 walk-up-path@^4.0.0:
   version "4.0.0"
